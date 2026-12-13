@@ -1,6 +1,8 @@
-name: Historical qualified Endstone 0.11.16 publication
+name: Publish qualified Endstone 0.11.17 artifacts
 
 'on':
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -21,25 +23,25 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          test "$(gh api repos/${{ github.repository }}/actions/runs/43983702752 --jq .conclusion)" = success
-          test "$(gh api repos/${{ github.repository }}/actions/runs/43983702752 --jq .head_sha)" = a915ac6367d19f35568d11d5d41264a41dab1d77
-          git diff --exit-code a915ac6367d19f35568d11d5d41264a41dab1d77 "$GITHUB_SHA" -- CMakeLists.txt native/src native/include native/tools/harden_protocol.py
+          test "$(gh api repos/${{ github.repository }}/actions/runs/49177685371 --jq .conclusion)" = success
+          test "$(gh api repos/${{ github.repository }}/actions/runs/49177685371 --jq .head_sha)" = 5c9e897cdcced1e20bdabb87720b25795f08c6f7
+          git diff --exit-code 5c9e897cdcced1e20bdabb87720b25795f08c6f7 "$GITHUB_SHA" -- CMakeLists.txt native/src native/include native/tools/harden_protocol.py
       - name: Download and repackage the exact qualified binaries
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh run download 43983702752 --name paradox-linux --dir ci-artifacts/linux
-          gh run download 43983702752 --name paradox-windows --dir ci-artifacts/windows
+          gh run download 49177685371 --name paradox-linux --dir ci-artifacts/linux
+          gh run download 49177685371 --name paradox-windows --dir ci-artifacts/windows
           python native/tools/publish-qualified.py
       - name: Publish verified platform packages
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          if gh release view v2.0.4 >/dev/null 2>&1; then
+          if gh release view v2.0.5 >/dev/null 2>&1; then
             echo 'Release already exists; preserving its qualified artifacts.'
             exit 0
           fi
-          gh release create v2.0.4 --draft --target "$GITHUB_SHA" --title v2.0.4 --notes-file native/RELEASE_NOTES.md
-          gh release upload v2.0.4 dist/native/*
-          gh release edit v2.0.4 --draft=false --latest
+          gh release create v2.0.5 --draft --target "$GITHUB_SHA" --title v2.0.5 --notes-file .github/release-notes/v2.0.5.md
+          gh release upload v2.0.5 dist/native/*
+          gh release edit v2.0.5 --draft=false --latest
