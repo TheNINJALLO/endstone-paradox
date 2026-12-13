@@ -1,6 +1,6 @@
 # antidupe
 
-Paradox Native 2.0.4 | **Inventory** | New-install default: **Off**
+Paradox Native 2.0.5 | **Inventory** | New-install default: **Off**
 
 ## Native behavior
 

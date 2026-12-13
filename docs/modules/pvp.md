@@ -1,6 +1,6 @@
 # pvp
 
-Paradox Native 2.0.4 | **Management** | New-install default: **On**
+Paradox Native 2.0.5 | **Management** | New-install default: **On**
 
 ## Native behavior
 

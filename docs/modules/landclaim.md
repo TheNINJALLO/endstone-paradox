@@ -1,6 +1,6 @@
 # landclaim
 
-Paradox Native 2.0.4 | **Policy** | New-install default: **Off**
+Paradox Native 2.0.5 | **Policy** | New-install default: **Off**
 
 ## Native behavior
 

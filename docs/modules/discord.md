@@ -1,6 +1,6 @@
 # discord
 
-Paradox Native 2.0.4 | **Integration** | New-install default: **On**
+Paradox Native 2.0.5 | **Integration** | New-install default: **On**
 
 ## Native behavior
 

@@ -1,4 +1,8 @@
-# Release notes: 2.0.4
+# Release notes: 2.0.5
+
+## 2.0.5 / Endstone 0.11.17 / Bedrock 26.70
+
+Update the SDK pin and protocol 2259 codecs while retaining bounded inspection. Both native builds, native tests and all 17 disposable server checks per platform passed. See [validation](https://github.com/TheNINJALLO/endstone-paradox/blob/main/native/VALIDATION-0.11.17.md). Replace the old native binary while stopped and preserve plugins/paradox. Connected-client acceptance for this candidate remains untested.
 
 # Paradox 2.0.4 - Endstone 0.11.16
 
