@@ -1,8 +1,4 @@
-"""Apply bounded inspection to the exact protocol compiler pinned in references.lock.json.
-
-Budgets are local inspection limits, not assertions that a player is cheating.
-The adapter fails open on budget/schema errors and leaves validation to BDS.
-"""
+"""Bound allocations in the protocol compiler pinned in references.lock.json."""
 
 from pathlib import Path
 import sys
@@ -10,20 +6,20 @@ import sys
 root = Path(sys.argv[1])
 
 
-def patch(path, old, new, count=1):
+def patch(path, old, new):
     p = root / path
     text = p.read_text(encoding="utf-8")
     if new in text:
         return
-    if text.count(old) != count:
+    if text.count(old) != 1:
         raise SystemExit(f"Protocol source changed: {path}; review the patch")
     p.write_text(text.replace(old, new), encoding="utf-8")
 
 
 patch(
     "include/bedrock/protocol/stream.hpp",
-    "#include <system_error>",
-    "#include <system_error>\n#include <stdexcept>",
+    "#include <string_view>",
+    "#include <string_view>\n#include <stdexcept>",
 )
 patch(
     "include/bedrock/protocol/stream.hpp",
@@ -33,37 +29,32 @@ patch(
         if (count > inspection_budget_) throw std::length_error("protocol inspection budget");
         inspection_budget_ -= static_cast<std::size_t>(count);
     }
-    struct InspectionScope {
-        BinaryReader &reader;
-        explicit InspectionScope(BinaryReader &r) : reader(r) {
-            if (++reader.inspection_depth_ > 64) throw std::length_error("protocol inspection depth");
-            reader.inspectElements(1);
-        }
-        ~InspectionScope() { --reader.inspection_depth_; }
-    };
 private:
-    std::size_t inspection_budget_{8192}, inspection_depth_{};
+    std::size_t inspection_budget_{8192};
 public:""",
 )
 patch(
-    "include/bedrock/protocol/stream.hpp",
-    "        std::string out(*len, '\\0');",
-    """        if (*len > getUnreadLength()) return std::unexpected(std::make_error_code(std::errc::message_size));
-        std::string out(*len, '\\0');""",
+    "compiler/src/bedrock_protocol_compiler/cpp/field.py",
+    "                $target$.reserve(detail::initialCapacity(static_cast<std::size_t>(*count$depth$)));",
+    "                stream.inspectElements(static_cast<std::uint64_t>(*count$depth$));\n"
+    "                $target$.reserve(detail::initialCapacity(static_cast<std::size_t>(*count$depth$)));",
 )
 patch(
-    "src/bedrock_protocol/compiler/cpp/field.py",
-    'p.print(f"if (!len{depth}) return std::unexpected(len{depth}.error());\\n")',
-    'p.print(f"if (!len{depth}) return std::unexpected(len{depth}.error());\\n")\n        p.print(f"stream.inspectElements(static_cast<std::uint64_t>(*len{depth}));\\n")',
-    count=2,
+    "compiler/src/bedrock_protocol_compiler/cpp/field.py",
+    "                if (!count$depth$) $fail$\n                for (std::size_t i$depth$ = 0;",
+    "                if (!count$depth$) $fail$\n"
+    "                stream.inspectElements(static_cast<std::uint64_t>(*count$depth$));\n"
+    "                for (std::size_t i$depth$ = 0;",
 )
 patch(
     "include/bedrock/protocol/nbt.hpp",
-    "inline std::expected<Tag, std::error_code> readTag(BinaryReader &stream, Type type)\n{",
-    "inline std::expected<Tag, std::error_code> readTag(BinaryReader &stream, Type type)\n{\n    BinaryReader::InspectionScope inspection(stream);",
+    "auto readTag(BinaryReader &stream, nbt::Type type, int depth) -> std::expected<Tag, Errc>\n{",
+    "auto readTag(BinaryReader &stream, nbt::Type type, int depth) -> std::expected<Tag, Errc>\n{\n"
+    "    stream.inspectElements(1);",
 )
 patch(
-    "include/bedrock/protocol/data_store.hpp",
-    "    static auto deserialize(BinaryReader &stream) -> std::expected<DynamicValue, std::error_code>\n    {",
-    "    static auto deserialize(BinaryReader &stream) -> std::expected<DynamicValue, std::error_code>\n    {\n        BinaryReader::InspectionScope inspection(stream);",
+    "include/bedrock/protocol/datastore.hpp",
+    "    static auto deserialize(BinaryReader &stream, int depth) -> std::expected<DynamicValue, Errc>\n    {",
+    "    static auto deserialize(BinaryReader &stream, int depth) -> std::expected<DynamicValue, Errc>\n    {\n"
+    "        stream.inspectElements(1);",
 )

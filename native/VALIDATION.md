@@ -1,3 +1,7 @@
+## Endstone 0.11.17 / BDS 1.26.70.3 (2.0.5)
+
+Both native builds, CTest and all 17 headless checks per platform passed. See [the exact 0.11.17 scope](VALIDATION-0.11.17.md) and native/validation/endstone-0.11.17-*.json. No connected client was used. Earlier records below retain their original scope.
+
 # Endstone 0.11.16 compatibility qualification - 2026-11-16
 
 Target: Paradox 2.0.4, Endstone 0.11.16, BDS 1.26.65.1, protocol 2225. Both official server archives and executable SHA-256 hashes were verified. Fresh Windows/Linux builds and CTest passed. Both exact CI binaries passed all 17 disposable BDS startup, authentication, native command, persistence and shutdown checks. Evidence is recorded in `native/validation/endstone-0.11.16-linux.json` and `native/validation/endstone-0.11.16-windows.json`. No retail client was attached. Historical validation below applies to the original versions listed.

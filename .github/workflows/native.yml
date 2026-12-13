@@ -66,7 +66,7 @@ jobs:
           python native/tools/package.py build/windows/endstone_paradox.dll --platform windows
       - name: Qualify the current Bedrock runtime
         run: |
-          python -m pip install endstone==0.11.16
+          python -m pip install endstone==0.11.17
           python native/tools/qualify-server.py --platform ${{ matrix.platform }}
       - uses: actions/upload-artifact@v4
         with:

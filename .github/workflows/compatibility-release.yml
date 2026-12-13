@@ -1,8 +1,6 @@
-name: Publish qualified Endstone 0.11.16 binaries
+name: Historical qualified Endstone 0.11.16 publication
 
 'on':
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:

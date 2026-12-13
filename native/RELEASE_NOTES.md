@@ -1,3 +1,7 @@
+## 2.0.5 / Endstone 0.11.17 / Bedrock 26.70
+
+Update the SDK pin and protocol 2259 codecs while retaining bounded inspection. Both native builds, native tests and all 17 disposable server checks per platform passed. See [validation](VALIDATION-0.11.17.md). Replace the old native binary while stopped and preserve plugins/paradox. Connected-client acceptance for this candidate remains untested.
+
 # Paradox 2.0.4 - Endstone 0.11.16
 
 Compatibility candidate for BDS 1.26.65.1 / protocol 2225. Rebuild against SDK commit `23cb5758bdc070888cb89ecd1541ef25c4305b5c`, retain the reviewed wire decoder, and update the runtime gate and official binary fingerprints. Both platform builds and CTest passed. Each exact CI binary passed all 17 disposable BDS runtime checks. Qualified binary bytes are preserved when packaging the release; retail client and complete anti-cheat acceptance remain unqualified. Earlier release evidence follows unchanged.
