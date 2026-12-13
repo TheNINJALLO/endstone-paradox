@@ -1,3 +1,5 @@
+> Compatibility build **2.0.5** targets **Endstone 0.11.17 / BDS 1.26.70.3**, protocol **2259**. Use the matching **BlockData 0.6.11**, **Enchantment 1.1.9** and **WorldChunks 0.3.6** bundles where applicable. API level remains **0.11**. Preserve configuration and player data; historical validation below refers to its original builds.
+
 > Compatibility candidate **2.0.4** targets **Endstone 0.11.16 / BDS 1.26.65.1**, protocol **2225**. Fresh native builds and runtime qualification are tracked in [the compatibility PR](https://github.com/TheNINJALLO/endstone-paradox/pull/2). Earlier acceptance records below apply to their original builds.
 
 # Paradox Native 2.0.3

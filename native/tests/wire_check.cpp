@@ -33,7 +33,7 @@ int main(int argc, char **argv) {
         }
         if (counts[144] < 20 || counts[28] < 1)
             throw std::runtime_error("Need actual player input and effect payloads");
-        std::cout << "All " << fixtures.size() << " native protocol-2225 payloads decoded without malformed flags\n";
+        std::cout << "All " << fixtures.size() << " native protocol-2259 payloads decoded without malformed flags\n";
         for (const auto &[id, count] : counts)
             std::cout << id << ": " << count << '\n';
         return 0;

@@ -12,14 +12,14 @@ root = Path(__file__).resolve().parents[2]
 for platform, suffix in (("linux", "so"), ("windows", "dll")):
     source = root / "ci-artifacts" / platform
     evidence = json.loads((source / f"paradox-runtime-{platform}.json").read_text())
-    assert evidence["endstone"] == "0.11.16" and evidence["bedrock"] == "1.26.65.1" and evidence["protocol"] == 2225
+    assert evidence["endstone"] == "0.11.17" and evidence["bedrock"] == "1.26.70.3" and evidence["protocol"] == 2259
     checks = [value for value in evidence.values() if isinstance(value, bool)]
     assert len(checks) >= 15 and all(checks)
-    package = next(source.glob(f"paradox-2.0.4-{platform}-x86_64.zip"))
+    package = next(source.glob(f"paradox-2.0.5-{platform}-x86_64.zip"))
     with zipfile.ZipFile(package) as archive:
         binary = archive.read(f"plugins/endstone_paradox.{suffix}")
     assert hashlib.sha256(binary).hexdigest() == evidence["binary_sha256"]
-    record = root / "native/validation" / f"endstone-0.11.16-{platform}.json"
+    record = root / "native/validation" / f"endstone-0.11.17-{platform}.json"
     record.parent.mkdir(parents=True, exist_ok=True)
     record.write_text(json.dumps(evidence, indent=2) + "\n")
     with tempfile.TemporaryDirectory() as temporary:
