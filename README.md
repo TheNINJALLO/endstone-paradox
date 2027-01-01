@@ -1,16 +1,10 @@
-> Compatibility build **2.0.5** targets **Endstone 0.11.17 / BDS 1.26.70.3**, protocol **2259**. Use the matching **BlockData 0.6.11**, **Enchantment 1.1.9** and **WorldChunks 0.3.6** bundles where applicable. API level remains **0.11**. Preserve configuration and player data; historical validation below refers to its original builds.
+# Paradox Native 2.0.6
 
-> Compatibility candidate **2.0.4** targets **Endstone 0.11.16 / BDS 1.26.65.1**, protocol **2225**. Fresh native builds and runtime qualification are tracked in [the compatibility PR](https://github.com/TheNINJALLO/endstone-paradox/pull/2). Earlier acceptance records below apply to their original builds.
-
-# Paradox Native 2.0.3
-
-> Endstone 0.11.15 release 2.0.3: Linux and Windows native CI passed, and both release binaries passed 17 disposable BDS 1.26.60.6 server checks. A protocol-2225 client joined the Linux server and all 84 captured native packet payloads decoded without malformed flags. See the release notes for exact validation scope.
-
-C++23 anti-cheat monitoring, moderation and administration targeting **Endstone 0.11.15 / BDS 1.26.60.6 (protocol 2225)**. Native builds and disposable server checks cover Linux and Windows x86-64; retail/full anti-cheat acceptance remains pending. Based on [Visual1mpact's Paradox](https://github.com/Visual1mpact/Paradox_AntiCheat), reviewed through v6.9.1.
+C++23 anti-cheat monitoring, moderation and administration for **Endstone 0.11.19 / BDS 1.26.71.1 (protocol 2259)** on Linux and Windows x86-64. See [verification](native/VALIDATION-0.11.19.md) for the platform tests and their limits. Based on [Visual1mpact's Paradox](https://github.com/Visual1mpact/Paradox_AntiCheat), reviewed through v6.9.1.
 
 The plugin runs as a native `.dll` or `.so`. Endstone itself still uses its normal runtime and bootstrap. The Python implementation is archived under [`legacy/python`](legacy/python); do not load both implementations.
 
-**For 26.60, download [v2.0.3](https://github.com/TheNINJALLO/endstone-paradox/releases/tag/v2.0.3).** The older [stable v2.0.2](https://github.com/TheNINJALLO/endstone-paradox/releases/tag/v2.0.2) remains for its documented 26.52 target. [Documentation](https://theninjallo.github.io/endstone-paradox/) · [Release notes](native/RELEASE_NOTES.md).
+**For 26.71, download [v2.0.6](https://github.com/TheNINJALLO/endstone-paradox/releases/tag/v2.0.6).** The older [stable v2.0.2](https://github.com/TheNINJALLO/endstone-paradox/releases/tag/v2.0.2) remains for its documented 26.52 target. [Documentation](https://theninjallo.github.io/endstone-paradox/) · [Release notes](native/RELEASE_NOTES.md).
 
 Upgrade from the superseded v2.0.0 preview: v2.0.2 fixes wrapped-player command authorization and premature AFK initialization. The [installation guide](https://theninjallo.github.io/endstone-paradox/#/gettingstarted), [configuration reference](https://theninjallo.github.io/endstone-paradox/#/configuration), [command reference](https://theninjallo.github.io/endstone-paradox/#/commands/moderation) and [all 54 module pages](https://theninjallo.github.io/endstone-paradox/#/modules/overview) describe the native release.
 
@@ -18,9 +12,9 @@ Upgrade from the superseded v2.0.0 preview: v2.0.2 fixes wrapped-player command 
 
 1. Stop the server and back up `plugins/paradox` and your world.
 2. Remove the old Paradox wheel from `plugins`, or uninstall `endstone-paradox` from the Python environment used by Endstone if installed there.
-3. For 26.60, download the 2.0.3 ZIP for your OS and matching SHA-256 file from the release. Copy **one** `endstone_paradox.so` (Linux) or `endstone_paradox.dll` (Windows) from its `plugins/` folder into the server's `plugins/`. Linux requires OpenSSL 3 (`libssl3` / `libssl3t64`). Remove any previous Paradox binary when upgrading.
+3. For 26.71, download the 2.0.6 ZIP for your OS and matching SHA-256 file from the release. Copy **one** `endstone_paradox.so` (Linux) or `endstone_paradox.dll` (Windows) from its `plugins/` folder into the server's `plugins/`. Linux requires OpenSSL 3 (`libssl3` / `libssl3t64`). Remove any previous Paradox binary when upgrading.
 4. Keep the existing `plugins/paradox/config.toml` and `paradox.db`. The loader creates `paradox.db.pre-native.bak` using SQLite's consistent backup API. Existing tables remain intact.
-5. Start Endstone and check for `Paradox 2.0.3 native enabled; 54 modules`. The server must report supported protocol 2225. `ac-about` and `ac-debug-db` work from the console.
+5. Start Endstone and check for `Paradox 2.0.6 native enabled; 54 modules`. The server must report supported protocol 2259. `ac-about` and `ac-debug-db` work from the console.
 6. With the intended staff member online, grant clearance from the console: `ac-setclearance "Player Name" 4`. Review the [migration notes](native/MIGRATION.md) before enabling server policies.
 
 The supplied BDS ZIPs are verification inputs and are **not redistributed**. [`verify-server.py`](native/tools/verify-server.py) checks both archive and executable against pinned official metadata.

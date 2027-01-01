@@ -1,6 +1,6 @@
 # gamemodepolicy
 
-Paradox Native 2.0.5 | **Policy** | New-install default: **Off**
+Paradox Native 2.0.6 | **Policy** | New-install default: **Off**
 
 ## Native behavior
 

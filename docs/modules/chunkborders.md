@@ -1,6 +1,6 @@
 # chunkborders
 
-Paradox Native 2.0.5 | **Management** | New-install default: **Off**
+Paradox Native 2.0.6 | **Management** | New-install default: **Off**
 
 ## Native behavior
 

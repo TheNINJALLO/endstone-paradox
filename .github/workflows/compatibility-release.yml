@@ -1,8 +1,9 @@
-name: Publish qualified Endstone 0.11.17 artifacts
+name: Publish qualified Endstone 0.11.19 artifacts
 
 'on':
   push:
     branches: [main]
+    paths: ['CMakeLists.txt']
   workflow_dispatch:
 
 permissions:
@@ -19,29 +20,34 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Verify qualification and unchanged runtime sources
+      - name: Identify the tested pull request revision
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          test "$(gh api repos/${{ github.repository }}/actions/runs/49177685371 --jq .conclusion)" = success
-          test "$(gh api repos/${{ github.repository }}/actions/runs/49177685371 --jq .head_sha)" = 5c9e897cdcced1e20bdabb87720b25795f08c6f7
-          git diff --exit-code 5c9e897cdcced1e20bdabb87720b25795f08c6f7 "$GITHUB_SHA" -- CMakeLists.txt native/src native/include native/tools/harden_protocol.py
+          set -euo pipefail
+          source_sha="$(git rev-parse "$GITHUB_SHA^2")"
+          git diff --exit-code "$source_sha" "$GITHUB_SHA" --
+          run_id="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/native.yml/runs?event=pull_request&head_sha=$source_sha&status=success" --jq '.workflow_runs[0].id // empty')"
+          test -n "$run_id"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id" --jq .head_sha)" = "$source_sha"
+          echo "QUALIFIED_RUN=$run_id" >> "$GITHUB_ENV"
       - name: Download and repackage the exact qualified binaries
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh run download 49177685371 --name paradox-linux --dir ci-artifacts/linux
-          gh run download 49177685371 --name paradox-windows --dir ci-artifacts/windows
+          gh run download "$QUALIFIED_RUN" --name paradox-linux --dir ci-artifacts/linux
+          gh run download "$QUALIFIED_RUN" --name paradox-windows --dir ci-artifacts/windows
           python native/tools/publish-qualified.py
+          printf '\n[Build and server checks](https://github.com/%s/actions/runs/%s)\n' "$GITHUB_REPOSITORY" "$QUALIFIED_RUN" >> .github/release-notes/v2.0.6.md
       - name: Publish verified platform packages
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          if gh release view v2.0.5 >/dev/null 2>&1; then
+          if gh release view v2.0.6 >/dev/null 2>&1; then
             echo 'Release already exists; preserving its qualified artifacts.'
             exit 0
           fi
-          gh release create v2.0.5 --draft --target "$GITHUB_SHA" --title v2.0.5 --notes-file .github/release-notes/v2.0.5.md
-          gh release upload v2.0.5 dist/native/*
-          gh release edit v2.0.5 --draft=false --latest
+          gh release create v2.0.6 --draft --target "$GITHUB_SHA" --title v2.0.6 --notes-file .github/release-notes/v2.0.6.md
+          gh release upload v2.0.6 dist/native/*
+          gh release edit v2.0.6 --draft=false --latest

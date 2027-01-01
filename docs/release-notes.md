@@ -1,4 +1,14 @@
-# Release notes: 2.0.5
+# Release notes: 2.0.6
+
+## 2.0.6 / Endstone 0.11.19 / Bedrock 26.71
+
+Paradox 2.0.6 targets Endstone 0.11.19 and Bedrock Dedicated Server 1.26.71.1 (26.71, protocol 2259) on Linux and Windows x86-64.
+
+The native plugin now uses the 0.11.19 SDK. Packet inspection accepts the new server version and rejects 26.70 even though the protocol number is unchanged. The packet decoders and enforcement settings are unchanged.
+
+Stop the server and back up the world and `plugins/paradox`. Replace the existing plugin with the single binary for your platform. Keep `config.toml` and `paradox.db`. Check `ac-about` and the startup log for protocol support.
+
+Each platform package includes a validation record with the binary SHA-256 and disposable server checks. The tests cover loading, authenticated commands, persistence and shutdown. Connected-player and gameplay checks remain outstanding.
 
 ## 2.0.5 / Endstone 0.11.17 / Bedrock 26.70
 
