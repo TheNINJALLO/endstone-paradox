@@ -1,6 +1,6 @@
 # xray
 
-Paradox Native 2.0.5 | **Building** | New-install default: **On**
+Paradox Native 2.0.6 | **Building** | New-install default: **On**
 
 ## Native behavior
 

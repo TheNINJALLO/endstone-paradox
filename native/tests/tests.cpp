@@ -215,11 +215,15 @@ void test_protocol() {
         auto result = inspect_packet(i % 3 == 0 ? 144 : i % 3 == 1 ? 48 : 175, bytes);
         check(!result.input || result.decoded, "fuzz yielded partial input");
     }
-    check(supported_runtime("26.70", 2259), "actual Endstone version refused");
+    check(supported_runtime("26.71", 2259), "actual Endstone version refused");
+    check(!supported_runtime("26.70", 2259), "previous patch accepted with matching protocol");
+    check(!supported_runtime("1.26.70.3", 2259), "previous BDS accepted with matching protocol");
+    check(!supported_runtime("1.26.71.1", 2225), "current BDS accepted with wrong protocol");
+    check(!supported_runtime("1.26.71.10", 2259), "unverified BDS accepted");
     check(!supported_runtime("26.65", 2225), "previous runtime accepted");
     check(!supported_runtime("26.52", 2193), "previous server runtime accepted");
-    check(supported_runtime("1.26.70", 2259), "full version alias refused");
-    check(supported_runtime("1.26.70.3", 2259), "target refused");
+    check(supported_runtime("1.26.71", 2259), "full version alias refused");
+    check(supported_runtime("1.26.71.1", 2259), "target refused");
     check(!supported_runtime("1.26.60.6", 2259), "previous BDS accepted by the new native build");
     check(!supported_runtime("1.26.52.3", 2259), "old BDS accepted with new protocol");
     check(!supported_runtime("1.26.60.6", 2193), "new BDS accepted with old protocol");

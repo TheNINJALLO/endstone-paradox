@@ -72,7 +72,7 @@ std::string normalize_name(std::string_view name) {
     return out;
 }
 bool supported_runtime(std::string_view version, int protocol) {
-    return protocol == 2259 && (version == "26.70" || version == "1.26.70" || version == "1.26.70.3");
+    return protocol == 2259 && (version == "26.71" || version == "1.26.71" || version == "1.26.71.1");
 }
 void LagGuard::suspend(double now, std::string_view reason, double duration) {
     until_ = std::max(until_, now + duration);

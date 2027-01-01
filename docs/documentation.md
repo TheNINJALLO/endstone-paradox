@@ -1,10 +1,8 @@
-> Endstone 0.11.17 / BDS 1.26.70.3 / protocol 2259 compatibility candidate. Current native qualification is tracked by PR #3; older validation applies only to its original release.
+# Paradox Native 2.0.6
 
-# Paradox Native 2.0.5 (local candidate)
+Paradox is a C++23 plugin for anti-cheat monitoring, moderation and server administration. This release targets **Endstone 0.11.19** and **BDS 1.26.71.1 / protocol 2259**. The [validation record](validation.md) covers Windows and Linux. It adapts [Visual1mpact's Paradox](https://github.com/Visual1mpact/Paradox_AntiCheat), reviewed through v6.9.1.
 
-Paradox is a C++23 plugin for anti-cheat monitoring, moderation and server administration. This local candidate targets **Endstone 0.11.17** and **BDS 1.26.70.3 / protocol 2259**. Native builds and runtime checks for this candidate are in progress on Windows and Linux. It adapts [Visual1mpact's Paradox](https://github.com/Visual1mpact/Paradox_AntiCheat), reviewed through v6.9.1.
-
-Use the local 2.0.5 artifact and follow [installation](gettingstarted.md) or [migration](migration.md). The older [stable v2.0.2](https://github.com/TheNINJALLO/endstone-paradox/releases/tag/v2.0.2) remains available for its documented 26.52 target. The older v2.0.0 preview has a command authorization defect and is superseded.
+Download [2.0.6](https://github.com/TheNINJALLO/endstone-paradox/releases/tag/v2.0.6) and follow [installation](gettingstarted.md) or [migration](migration.md). The older [stable v2.0.2](https://github.com/TheNINJALLO/endstone-paradox/releases/tag/v2.0.2) remains available for its documented 26.52 target. The older v2.0.0 preview has a command authorization defect and is superseded.
 
 ## What the native release provides
 

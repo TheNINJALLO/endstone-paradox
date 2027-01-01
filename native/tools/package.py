@@ -28,6 +28,7 @@ documents = [
     "native/MODULE_AUDIT.md",
     "native/VALIDATION.md",
     "native/VALIDATION-0.11.17.md",
+    "native/VALIDATION-0.11.19.md",
     "native/RELEASE_NOTES.md",
     "native/references.lock.json",
 ]

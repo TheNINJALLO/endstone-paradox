@@ -1,6 +1,6 @@
 # fingerprint
 
-Paradox Native 2.0.5 | **Evidence** | New-install default: **Off**
+Paradox Native 2.0.6 | **Evidence** | New-install default: **Off**
 
 ## Native behavior
 

@@ -1,6 +1,6 @@
 # evidencereplay
 
-Paradox Native 2.0.5 | **Evidence** | New-install default: **On**
+Paradox Native 2.0.6 | **Evidence** | New-install default: **On**
 
 ## Native behavior
 

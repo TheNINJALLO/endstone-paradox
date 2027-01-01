@@ -1,13 +1,13 @@
 {
-  "server": "1.26.70.3",
+  "server": "1.26.71.1",
   "protocol": 2259,
-  "endstone": "0.11.17",
+  "endstone": "0.11.19",
   "upstream": "6.9.1",
   "references": {
     "bedrock-protocol": "96f1e234d1076fd153cc8484c488b34082c3f000",
-    "bedrock-server-data": "f94b921d1f61243aa86ce3e0415a23ffb65076a8",
+    "bedrock-server-data": "6f13e147f318c8e7210709bb2fbd14ef045bb483",
     "dwarf2cpp": "a7d9ff3d188c4a7d19920d76fa9ae3370fc75776",
-    "endstone": "8504e04d2660d616a33fbe0730419e357f27d840",
+    "endstone": "25983c3ab0504aff5f6eaa0b08b3b50693db3c28",
     "protocol-docs": "0db6185921974b5aba4a30af33a5eed842dd2cb9",
     "protocol-dumper": "dc823fc11d69a8ed53774b1a84c99cf12e75b401",
     "remote-dev": "f1c81922ec248dc715125af0f7c9216e13f84085",
@@ -15,12 +15,12 @@
   },
   "archives": {
     "linux": {
-      "sha256": "495b0440c31fe2eb721fe9a3c57144456dda202e70c464fac96dc501670560fb",
-      "binary_sha256": "99974bcda94f033a3b715e159a2b6b55da684a9fbe2eb9dfec1d4506f5ed46d7"
+      "sha256": "dfc2a3ff333d486442b774afac16ea1ef45bdb6f52bdd894add89573fbba2bb6",
+      "binary_sha256": "e8acca93e468e523677c2958c9c93c1aab8e26e85c38a7cced9aa1c85514c765"
     },
     "windows": {
-      "sha256": "f6ab4f35d22a74bfe2cb578fe071d58a99ff37bda49baff455319dfd6a9cc82c",
-      "binary_sha256": "d3a63550e2a8c414941cfed0db71460ecf02b5abb62ce63d65eb9a44b6f684dd"
+      "sha256": "eb4e3845b3d4bb31b4bbb520fa0c102e4106e2f94df3dd9b17dc57273d2d29ed",
+      "binary_sha256": "b291c6ad67f821e3fedef46a0b6f11a18c9168de7b4f321c7db8d69ad3680cd0"
     }
   }
 }

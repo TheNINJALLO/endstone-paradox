@@ -1,3 +1,7 @@
+## Endstone 0.11.19 / BDS 1.26.71.1 (2.0.6)
+
+See the [2.0.6 verification procedure](VALIDATION-0.11.19.md) and the [platform results](https://github.com/TheNINJALLO/endstone-paradox/releases/tag/v2.0.6). Older records below describe earlier releases.
+
 ## Endstone 0.11.17 / BDS 1.26.70.3 (2.0.5)
 
 Both native builds, CTest and all 17 headless checks per platform passed. See [the exact 0.11.17 scope](VALIDATION-0.11.17.md) and native/validation/endstone-0.11.17-*.json. No connected client was used. Earlier records below retain their original scope.
